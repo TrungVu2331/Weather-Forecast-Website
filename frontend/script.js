@@ -152,8 +152,16 @@ function getUserCoordinates(force = false) {
 
 // Sự kiện người dùng
 searchBtn.addEventListener('click', e => {
-    e.preventDefault();
-    getCityCoordinates();
+    const city = cityInput.value.trim();
+  if (!city) return;
+
+  fetch(`/weather/forecast?city=${encodeURIComponent(city)}`)
+    .then(res => res.json())
+    .then(data => {
+      console.log('🌤 Weather:', data);
+      // render UI ở đây
+    })
+    .catch(err => console.error(err));
 });
 
 cityInput.addEventListener('keyup', e => {
